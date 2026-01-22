@@ -6,7 +6,7 @@ const router = express.Router();
 
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
-// Post
+// Post -  create
 router.post("/", async (req, res) => {
   try {
     const { title, body, author } = req.body;
@@ -22,7 +22,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Get
+// Get - read
 router.get("/", async (req, res) => {
   try {
     const blogs = await Blog.find().sort({ createdAt: -1 });
@@ -32,7 +32,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// Get
+// Get - read one
 router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -50,7 +50,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// Put
+// Put - update
 router.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -78,7 +78,7 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-//Delete
+//Delete - delete
 router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;
